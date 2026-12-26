@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anvaya Nādu — Living Heritage & 3D Architectural Exploration</title>
+  <meta name="description" content="Discover the temples, monuments, civilizations, and architectural wonders of Karnataka through an interactive digital archive and 3D visualizations.">
+  <meta property="og:title" content="Anvaya Nādu — Living Heritage & 3D Architectural Exploration">
+  <meta property="og:description" content="Discover the temples, monuments, civilizations, and architectural wonders of Karnataka through an interactive digital archive and 3D visualizations.">
+  <link rel="icon" type="image/png" href="./public/assets/aistudio/file_00000000ffd082118deb0b8000ab3c2a_540d7910.png">
+  <link rel="apple-touch-icon" href="./public/assets/aistudio/file_00000000ffd082118deb0b8000ab3c2a_540d7910.png">
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Tiro Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Tiro+Kannada&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./libs/three.module.js",
+        "three/addons/": "./libs/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a href="#app-root" class="skip-to-content">Skip to main content</a>
+  <div id="a11y-route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Non-intrusive Google Maps quota notice (hidden unless quota/auth error occurs) -->
+  <div id="gmp-quota-banner" class="gmp-quota-banner hidden" role="status">
+    <span>
+      Google Maps Platform quota reached. If you are the app owner, visit
+      <a href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors" target="_blank" rel="noopener noreferrer">maps developer site</a>
+      for instructions to update your account.
+    </span>
+  </div>
+
+  <!-- =========================================================================
+       1. GLOBAL NAVIGATION HEADER
+       ========================================================================= -->
+  <header id="site-header" class="site-header hero-transparent">
+    <div class="header-inner">
+      <a href="#/" class="brand-wrap" title="Anvaya Nādu — Home">
+        <div class="brand-logo-wrap">
+          <img src="./public/assets/aistudio/file_00000000ffd082118deb0b8000ab3c2a_540d7910.png" alt="Anvaya Nādu Karnataka Heritage Logo" class="brand-logo-img">
+        </div>
+        <div class="brand-names">
+          <span class="brand-title">Anvaya Nādu</span>
+          <span class="brand-subtitle">ಅನ್ವಯ ನಾಡು • Karnataka Heritage</span>
+        </div>
+      </a>
+
+      <!-- Primary Application Navigation (Grouped) -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#/" class="nav-item active" data-nav="home">Home</a>
+
+        <div class="nav-dropdown" data-group="explore,map,world,destination,monument">
+          <button type="button" class="nav-item nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Discover <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="#/explore" class="nav-dropdown-link" data-nav="explore" role="menuitem">
+              <strong>Explore Karnataka</strong>
+              <span>All 31 districts across Karnataka</span>
+            </a>
+            <a href="#/map" class="nav-dropdown-link" data-nav="map" role="menuitem">
+              <strong>Heritage Map</strong>
+              <span>Interactive locations &amp; road circuits</span>
+            </a>
+            <a href="#/3d-world" class="nav-dropdown-link" data-nav="world" role="menuitem">
+              <strong>Virtual 3D World</strong>
+              <span>Inspect authentic monument scans</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown" data-group="timeline,stories">
+          <button type="button" class="nav-item nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            History <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="#/timeline" class="nav-dropdown-link" data-nav="timeline" role="menuitem">
+              <strong>Historical Timelines</strong>
+              <span>Dynasties &amp; dates (450 CE–2023 CE)</span>
+            </a>
+            <a href="#/stories" class="nav-dropdown-link" data-nav="stories" role="menuitem">
+              <strong>Heritage Stories</strong>
+              <span>10 podcast shows • audio</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#/ai-guide" class="nav-item" data-nav="ai-guide">AI Guide</a>
+
+        <div class="nav-dropdown" data-group="roadmap,budget">
+          <button type="button" class="nav-item nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Plan Trip <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu nav-dropdown-menu-right" role="menu">
+            <a href="#/budget" class="nav-dropdown-link" data-nav="budget" role="menuitem">
+              <strong>Budget Planner</strong>
+              <span>6-category INR cost calculator</span>
+            </a>
+            <a href="#/roadmap" class="nav-dropdown-link" data-nav="roadmap" role="menuitem">
+              <strong>AI Travel Roadmap</strong>
+              <span>Day-by-day trails &amp; stop rationales</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Action Button & Settings -->
+      <div class="header-actions">
+        <a href="#/settings" id="header-settings-btn" class="a11y-trigger-btn settings-trigger-btn" data-nav="settings" title="Settings &amp; Accessibility">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </a>
+        <a href="#/3d-world" class="btn btn-sm btn-hero-pill">Enter 3D World</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer hidden" aria-label="Mobile Navigation">
+      <a href="#/" class="mobile-nav-link" data-nav="home">Home</a>
+
+      <div class="mobile-nav-group-label">Discover</div>
+      <a href="#/explore" class="mobile-nav-link" data-nav="explore">Explore Karnataka</a>
+      <a href="#/map" class="mobile-nav-link" data-nav="map">Heritage Map</a>
+      <a href="#/3d-world" class="mobile-nav-link" data-nav="world">Virtual 3D World</a>
+
+      <div class="mobile-nav-group-label">History &amp; Stories</div>
+      <a href="#/timeline" class="mobile-nav-link" data-nav="timeline">Historical Timelines</a>
+      <a href="#/stories" class="mobile-nav-link" data-nav="stories">Heritage Stories (Narration)</a>
+
+      <div class="mobile-nav-group-label">Intelligence &amp; Planning</div>
+      <a href="#/ai-guide" class="mobile-nav-link" data-nav="ai-guide">AI Heritage Guide</a>
+      <a href="#/roadmap" class="mobile-nav-link" data-nav="roadmap">AI Travel Roadmap</a>
+      <a href="#/budget" class="mobile-nav-link" data-nav="budget">Budget Planner</a>
+
+      <div class="mobile-nav-group-label">Preferences</div>
+      <a href="#/settings" class="mobile-nav-link" data-nav="settings">Settings &amp; Accessibility</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. MAIN APPLICATION CONTENT (DYNAMIC ROUTING VIEWS)
+       ========================================================================= -->
+  <main id="app-root">
+
+    <!-- VIEW 1: HOMEPAGE (#/) -->
+    <div id="view-home" class="page-view">
+
+      <!-- SECTION 1: SERENE FULL-BLEED VIDEO KARNATAKA HERO -->
+      <section class="hero-video-section hero-serene-section" aria-label="Featured Karnataka Heritage">
+        <video
+          id="hero-bg-video"
+          class="hero-video-bg hero-serene-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="./hero_poster.jpg"
+          disablepictureinpicture
+          aria-hidden="true"
+        >
+          <source src="./public/assets/aistudio/video.mp4" type="video/mp4">
+        </video>
+
+        <!-- Luminous sky veil at top melting into vivid Karnataka monuments below -->
+        <div class="hero-video-overlay hero-sky-veil"></div>
+
+        <div class="container hero-serene-container">
+          <div class="hero-content hero-serene-content">
+            <h1 class="hero-headline hero-serene-headline hero-stagger hero-stagger-1">One State, Many Worlds</h1>
+            <p class="hero-paragraph hero-serene-paragraph hero-stagger hero-stagger-2">
+              Sacred stone temples, royal palaces, and centuries of living architecture.<br class="hero-break-desktop">
+              Explore Karnataka in interactive 3D, narrated stories, and intelligent travel.
+            </p>
+            <div class="hero-cta-group hero-serene-cta hero-stagger hero-stagger-3">
+              <a href="#/explore" class="btn btn-hero-pill btn-hero-pill-lg">Begin exploring</a>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION 2: PURPOSE OF ANVAYA NĀDU -->
+      <section class="purpose-section section-spacing">
+        <div class="container">
+          <div class="purpose-grid">
+            <div class="purpose-image-wrap">
+              <img src="./dest_hampi.jpg" alt="Sacred Stone Architecture in Karnataka" class="purpose-image">
+              <div class="purpose-image-caption">
+                Granite monuments and sacred landscapes of the Tungabhadra basin, Hampi.
+              </div>
+            </div>
+
+            <div class="purpose-content">
+              <span class="section-label">A LIVING DIGITAL RECORD</span>
+              <h2 class="section-headline">A Living Record of Karnataka’s Heritage</h2>
+              <p class="purpose-text">
+                Karnataka is home to millennia of architectural evolution—from the early rock-cut caves of Vatapi to the delicate soapstone micro-sculptures of the Hoysalas and the colossal granite boulder shrines of Vijayanagara. Important monuments and architectural traditions deserve an engaging, accessible digital archive.
+              </p>
+
+              <div class="purpose-pillars">
+                <div class="pillar-item">
+                  <span class="pillar-number">01</span>
+                  <div class="pillar-body">
+                    <h4>Architectural Preservation</h4>
+                    <p>Capturing the geometry, plinths, and carving traditions of historical monuments in interactive 3D space.</p>
+                  </div>
+                </div>
+
+                <div class="pillar-item">
+                  <span class="pillar-number">02</span>
+                  <div class="pillar-body">
+                    <h4>Geographic & Historical Discovery</h4>
+                    <p>Organizing heritage by authentic region, ruling dynasty, and architectural stone medium.</p>
+                  </div>
+                </div>
+
+                <div class="pillar-item">
+                  <span class="pillar-number">03</span>
+                  <div class="pillar-body">
+                    <h4>Cultural Grounding</h4>
+                    <p>Honoring verified historical contexts and indigenous terminology without fabricated claims.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EXPLORE KARNATAKA'S HERITAGE (CURATED PREVIEW) -->
+      <section class="destinations-section section-spacing">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header-copy">
+              <span class="section-label">CURATED DESTINATIONS</span>
+              <h2 class="section-headline">Explore Karnataka’s Heritage Corridors</h2>
+              <p class="section-subtitle">
+                A structured journey across prominent historic regions, dynasties, and sacred architectural ensembles.
+              </p>
+            </div>
+            <a href="#/explore" class="btn btn-stone">View All Destinations &rarr;</a>
+          </div>
+
+          <!-- Varied Editorial Grid -->
+          <div class="editorial-destinations-grid">
+            <!-- Featured Destination: Hampi -->
+            <article class="dest-card dest-card-featured">
+              <div class="dest-card-media">
+                <img src="./dest_hampi.jpg" alt="Hampi Heritage" class="dest-card-img">
+                <div class="dest-card-overlay-badge">
+                  <span class="tag-pill tag-terracotta">UNESCO WORLD HERITAGE • 3 3D MODELS</span>
+                </div>
+              </div>
+              <div class="dest-card-body">
+                <span class="dest-card-tradition">Vijayanagara Empire • 14th–16th C. CE</span>
+                <h3 class="dest-card-title">Hampi <span class="dest-card-kannada">ಹಂಪಿ</span></h3>
+                <p class="dest-card-desc">
+                  The fabled imperial capital along the Tungabhadra River, renowned for the Vittala Temple's Stone Chariot, the colossal Lakshmi Narasimha monolith, boulder-strewn hills, and royal ceremonial structures.
+                </p>
+                <div class="dest-card-footer">
+                  <span>Vijayanagara District • Granite Monoliths</span>
+                  <a href="#/3d-world/hampi" class="btn btn-sm btn-terracotta">Explore Hampi &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Supporting Destination: Belur -->
+            <article class="dest-card">
+              <div class="dest-card-media">
+                <img src="./dest_belur.jpg" alt="Belur Chennakeshava" class="dest-card-img">
+                <div class="dest-card-overlay-badge">
+                  <span class="tag-pill tag-sandstone">UNESCO • 1 3D MODEL</span>
+                </div>
+              </div>
+              <div class="dest-card-body">
+                <span class="dest-card-tradition">Hoysala Dynasty • 12th C. CE</span>
+                <h3 class="dest-card-title">Belur <span class="dest-card-kannada">ಬೇಲೂರು</span></h3>
+                <p class="dest-card-desc">
+                  The crowning achievement of Hoysala soapstone architecture, famed for star-shaped plinths and 42 carved Madanika bracket figures.
+                </p>
+                <div class="dest-card-footer">
+                  <span>Hassan District</span>
+                  <a href="#/3d-world/belur" class="btn btn-sm btn-outline">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Supporting Destination: Badami -->
+            <article class="dest-card">
+              <div class="dest-card-media">
+                <img src="./dest_badami.jpg" alt="Badami Cave Temples" class="dest-card-img">
+              </div>
+              <div class="dest-card-body">
+                <span class="dest-card-tradition">Badami Chalukyas • 6th–8th C. CE</span>
+                <h3 class="dest-card-title">Badami <span class="dest-card-kannada">ಬಾದಾಮಿ</span></h3>
+                <p class="dest-card-desc">
+                  Ancient Vatapi nestled between vertical red sandstone cliffs and Agastya Lake, known for four monolithic rock-cut cave shrines.
+                </p>
+                <div class="dest-card-footer">
+                  <span>Bagalkot District</span>
+                  <a href="#/3d-world/badami" class="btn btn-sm btn-outline">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Supporting Destination: Pattadakal -->
+            <article class="dest-card">
+              <div class="dest-card-media">
+                <img src="./dest_pattadakal.jpg" alt="Pattadakal Temples" class="dest-card-img">
+                <div class="dest-card-overlay-badge">
+                  <span class="tag-pill tag-sandstone">UNESCO WORLD HERITAGE</span>
+                </div>
+              </div>
+              <div class="dest-card-body">
+                <span class="dest-card-tradition">Early Chalukyas • 7th–8th C. CE</span>
+                <h3 class="dest-card-title">Pattadakal <span class="dest-card-kannada">ಪಟ್ಟದಕಲ್ಲು</span></h3>
+                <p class="dest-card-desc">
+                  The royal coronation sanctuary on the Malaprabha River, presenting a historic synthesis of southern Dravidian and northern Nagara temple towers.
+                </p>
+                <div class="dest-card-footer">
+                  <span>Bagalkot District</span>
+                  <a href="#/3d-world/pattadakal" class="btn btn-sm btn-outline">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Supporting Destination: Mysuru -->
+            <article class="dest-card">
+              <div class="dest-card-media">
+                <img src="./dest_mysuru.jpg" alt="Mysore Palace" class="dest-card-img">
+              </div>
+              <div class="dest-card-body">
+                <span class="dest-card-tradition">Mysore Wadiyars • 14th–20th C. CE</span>
+                <h3 class="dest-card-title">Mysuru <span class="dest-card-kannada">ಮೈಸೂರು</span></h3>
+                <p class="dest-card-desc">
+                  The City of Palaces, recognized worldwide for the Indo-Saracenic royal Amba Vilas Palace and sacred shrines atop Chamundi Hill.
+                </p>
+                <div class="dest-card-footer">
+                  <span>Mysuru District</span>
+                  <a href="#/3d-world/mysuru" class="btn btn-sm btn-outline">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: INTRODUCE 3D HERITAGE EXPLORATION -->
+      <section class="spotlight-3d-section section-spacing">
+        <div class="container">
+          <div class="spotlight-3d-grid">
+            <div class="spotlight-copy-col">
+              <span class="tag-pill tag-sandstone">VIRTUAL ARCHITECTURAL ARCHIVE</span>
+              <h2 class="section-headline">Experience Heritage in Three Dimensions</h2>
+              <p class="spotlight-desc">
+                Explore available architectural models, examine structural details, and discover how Karnataka’s historic monuments are designed. Our Three.js viewer renders authentic stone geometries with sunlight, contact shadows, and orbit controls.
+              </p>
+
+              <div class="spotlight-features-list">
+                <div class="spotlight-feature-item">
+                  <h5>Full 3D Orbit & Pan</h5>
+                  <p>Freely rotate, zoom, and inspect stone carvings from any elevation or angle.</p>
+                </div>
+                <div class="spotlight-feature-item">
+                  <h5>Architectural Framing</h5>
+                  <p>Dynamic camera fitting based on each monument's authentic physical bounding sphere.</p>
+                </div>
+                <div class="spotlight-feature-item">
+                  <h5>Daylight Illumination</h5>
+                  <p>Warm temple courtyard lighting highlighting undercut friezes and relief panels.</p>
+                </div>
+                <div class="spotlight-feature-item">
+                  <h5>Preserved Geometry</h5>
+                  <p>Zero reconstruction or mesh degradation—rendering the exact archival model assets.</p>
+                </div>
+              </div>
+
+              <div>
+                <a href="#/3d-world" class="btn btn-terracotta">Open 3D Heritage Explorer &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Spotlight Preview Card -->
+            <div class="spotlight-visual-card">
+              <img src="./chariot_thumb.jpg" alt="Stone Chariot 3D Preview" class="spotlight-preview-img">
+              <div class="spotlight-preview-overlay">
+                <div class="badge-available" style="margin-bottom: 10px;">3D MODEL AVAILABLE</div>
+                <h3 class="spotlight-preview-title">Stone Chariot of Vittala</h3>
+                <p class="spotlight-preview-meta">Hampi • Vijayanagara Empire • Granite Monolith Shrine</p>
+                <a href="#/3d-world/hampi/stone-chariot" class="btn btn-sm btn-terracotta">
+                  Inspect in 3D &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FUTURE PLATFORM MODULES (INTEGRATION PLACEHOLDERS) -->
+      <section class="future-modules-section section-spacing">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header-copy">
+              <span class="section-label">PLATFORM ROADMAP</span>
+              <h2 class="section-headline">Live &amp; Upcoming Platform Modules</h2>
+              <p class="section-subtitle">
+                Every core P1 module in Anvaya Nādu is now live—3D exploration, grounded AI guidance, interactive mapping, historical timelines, AI travel roadmaps, and interactive budget planning.
+              </p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="#/roadmap" class="btn btn-stone">Plan a Heritage Trip &rarr;</a>
+              <a href="#/budget" class="btn btn-forest">Budget Planner &rarr;</a>
+              <a href="#/ai-guide" class="btn btn-terracotta">AI Heritage Guide &rarr;</a>
+            </div>
+          </div>
+
+          <div class="modules-grid">
+            <!-- Module 1: Historical Timelines & Narrated Stories -->
+            <div class="module-card">
+              <span class="module-badge">MODULE 01 • LIVE</span>
+              <h3 class="module-title">Timelines &amp; Heritage Narration</h3>
+              <p class="module-desc">
+                Interactive chronological journeys and 5-chapter audio-narrated stories covering dynasties, architecture, and UNESCO milestones.
+              </p>
+              <div class="module-status" style="justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 8px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px;">
+                  <span class="status-dot-live"></span>
+                  <span>Timelines &amp; Narration Live</span>
+                </span>
+                <span style="display: inline-flex; gap: 12px;">
+                  <a href="#/timeline" style="color: var(--color-forest); font-weight: 700;">Timelines</a>
+                  <a href="#/stories" style="color: var(--color-terracotta); font-weight: 700;">Narration &rarr;</a>
+                </span>
+              </div>
+            </div>
+
+            <!-- Module 2: AI Heritage Travel Planning -->
+            <div class="module-card">
+              <span class="module-badge">MODULE 02 • LIVE</span>
+              <h3 class="module-title">AI Heritage Travel Planning</h3>
+              <p class="module-desc">
+                Culturally paced route roadmaps, personalized trails, transit scheduling, lighting tips, and clear rationales for every selected stop.
+              </p>
+              <div class="module-status" style="justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 8px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px;">
+                  <span class="status-dot-live"></span>
+                  <span>Live • Gemini Route Engine</span>
+                </span>
+                <a href="#/roadmap" style="color: var(--color-terracotta); font-weight: 700;">Open &rarr;</a>
+              </div>
+            </div>
+
+            <!-- Module 3: Transparent Budget Planning -->
+            <div class="module-card">
+              <span class="module-badge">MODULE 03 • LIVE</span>
+              <h3 class="module-title">Transparent Budget Planning</h3>
+              <p class="module-desc">
+                Interactive 6-category INR cost planner across transport, stay, food, entry fees, local transit, and buffer—with tier presets and exportable summaries.
+              </p>
+              <div class="module-status" style="justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 8px;">
+                <span style="display: inline-flex; align-items: center; gap: 8px;">
+                  <span class="status-dot-live"></span>
+                  <span>Live • Synced with Roadmap</span>
+                </span>
+                <a href="#/budget" style="color: var(--color-terracotta); font-weight: 700;">Open &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIEW 2: HERITAGE DESTINATION INDEX (#/explore) -->
+    <div id="view-explore" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-explore">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 class="mod-title">Explore Karnataka</h1>
+            <p class="mod-subtitle">Discover landmark destinations and browse all 31 official districts across Northern, Central, Southern, and Coastal Karnataka.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar-wrap">
+        <div class="container">
+          <div class="filter-bar-inner">
+            <div class="search-row">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="explore-search-input" class="search-input" placeholder="Search any of Karnataka’s 31 districts, Kannada script, or dynasties (e.g. Bagalkot, Udupi, Chitradurga)...">
+              </div>
+            </div>
+
+            <div class="explore-controls-row">
+              <!-- Region Filter Controls -->
+              <div class="filter-pills-row" id="explore-region-filters">
+                <span class="explore-control-label">Region</span>
+                <button class="filter-pill active" data-region="all">All Regions (31)</button>
+                <button class="filter-pill" data-region="northern">Northern (11)</button>
+                <button class="filter-pill" data-region="southern">Southern (11)</button>
+                <button class="filter-pill" data-region="central">Central (6)</button>
+                <button class="filter-pill" data-region="coastal">Coastal (3)</button>
+              </div>
+
+              <!-- District Selector -->
+              <div class="explore-district-select-wrap">
+                <label for="explore-district-select" class="explore-control-label">District</label>
+                <select id="explore-district-select" class="ai-site-select" aria-label="Filter by Karnataka district">
+                  <option value="all">All Districts (31)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container explore-page-body">
+        <!-- Famous Places Showcase -->
+        <section class="explore-section-block" id="explore-famous-section" aria-label="Famous Places in Karnataka">
+          <div class="explore-section-head">
+            <div>
+              <span class="explore-section-kicker">Iconic Karnataka</span>
+              <h2 class="explore-section-heading">Famous Places</h2>
+            </div>
+            <p class="explore-section-sub">Four celebrated heritage sites to begin your journey.</p>
+          </div>
+
+          <div class="explore-famous-grid">
+            <article class="explore-famous-card">
+              <div class="explore-famous-media">
+                <img src="./dest_hampi.jpg" alt="Stone Chariot at Vittala Temple, Hampi" class="explore-famous-img">
+              </div>
+              <div class="explore-famous-body">
+                <span class="explore-famous-meta">Vijayanagara District &middot; UNESCO Heritage</span>
+                <h3 class="explore-famous-title">Hampi</h3>
+                <p class="explore-famous-desc">Monolithic granite temples, the Stone Chariot, and riverside ruins of the Vijayanagara Empire.</p>
+                <div class="explore-famous-footer">
+                  <a href="#/3d-world/hampi" class="explore-card-cta">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="explore-famous-card">
+              <div class="explore-famous-media">
+                <img src="./dest_mysuru.jpg" alt="Amba Vilas Mysore Palace" class="explore-famous-img">
+              </div>
+              <div class="explore-famous-body">
+                <span class="explore-famous-meta">Mysuru District &middot; Royal Palace</span>
+                <h3 class="explore-famous-title">Mysore Palace</h3>
+                <p class="explore-famous-desc">The Indo-Saracenic seat of the Wadiyar dynasty, famed for its domes, stained glass, and royal halls.</p>
+                <div class="explore-famous-footer">
+                  <a href="#/3d-world/mysuru" class="explore-card-cta">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="explore-famous-card">
+              <div class="explore-famous-media">
+                <img src="./dest_belur.jpg" alt="Chennakeshava Temple, Belur" class="explore-famous-img">
+              </div>
+              <div class="explore-famous-body">
+                <span class="explore-famous-meta">Hassan District &middot; UNESCO Heritage</span>
+                <h3 class="explore-famous-title">Belur Chennakeshava</h3>
+                <p class="explore-famous-desc">A 12th-century Hoysala masterpiece carved in soapstone with intricate filigree and star-shaped plinths.</p>
+                <div class="explore-famous-footer">
+                  <a href="#/3d-world/belur" class="explore-card-cta">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="explore-famous-card">
+              <div class="explore-famous-media">
+                <img src="./dest_bijapur.jpg" alt="Gol Gumbaz Mausoleum, Vijayapura" class="explore-famous-img explore-famous-img-dome">
+              </div>
+              <div class="explore-famous-body">
+                <span class="explore-famous-meta">Vijayapura District &middot; Adil Shahi Era</span>
+                <h3 class="explore-famous-title">Gol Gumbaz</h3>
+                <p class="explore-famous-desc">Monumental basalt mausoleum celebrated for its vast unsupported dome and Whispering Gallery.</p>
+                <div class="explore-famous-footer">
+                  <a href="#/3d-world/vijayapura" class="explore-card-cta">Explore &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- All 31 Districts Directory -->
+        <section class="explore-section-block" aria-label="Karnataka Districts Directory">
+          <div class="explore-section-head">
+            <div>
+              <span class="explore-section-kicker">Statewide Index</span>
+              <h2 class="explore-section-heading">All Districts</h2>
+            </div>
+            <p class="explore-section-sub" id="explore-districts-count">31 districts</p>
+          </div>
+          <div class="explore-districts-grid" id="explore-destinations-grid">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 2B: DEDICATED DISTRICT EXPLORE PAGE (#/district/:id) -->
+    <div id="view-district" class="page-view hidden">
+      <header class="district-detail-header">
+        <div class="container district-detail-header-inner">
+          <nav class="district-breadcrumb" aria-label="Breadcrumb">
+            <a href="#/explore">&larr; Back to Explore Karnataka</a>
+          </nav>
+          <span class="district-detail-kicker" id="dist-view-region">Karnataka</span>
+          <h1 class="district-detail-title" id="dist-view-title">District</h1>
+          <p class="district-detail-kannada" id="dist-view-kannada"></p>
+          <p class="district-detail-tagline" id="dist-view-tagline"></p>
+        </div>
+      </header>
+
+      <div class="container district-detail-body">
+        <!-- Official Karnataka Tourism Video Showcase -->
+        <section class="district-video-card" aria-label="Official Karnataka Tourism Film">
+          <div class="district-video-head">
+            <div>
+              <span class="explore-section-kicker">Official Tourism Film</span>
+              <h2 class="district-video-heading" id="dist-view-video-title">Karnataka Tourism</h2>
+            </div>
+            <a id="dist-view-video-link" href="https://www.youtube.com/@karnatakatourism7698" target="_blank" rel="noopener noreferrer" class="district-youtube-link">
+              Watch on YouTube &rarr;
+            </a>
+          </div>
+          <div class="district-video-wrap">
+            <iframe
+              id="dist-view-video-frame"
+              class="district-video-frame"
+              title="Official Karnataka Tourism YouTube video"
+              src=""
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="district-video-credit" id="dist-view-video-credit">Source: Official Karnataka Tourism YouTube Channel</p>
+        </section>
+
+        <!-- District Details & Direct Actions -->
+        <div class="district-info-grid">
+          <section class="district-detail-card" aria-label="District Heritage Overview">
+            <div class="district-meta-row">
+              <div class="district-meta-item">
+                <span class="district-meta-label">Region</span>
+                <strong class="district-meta-value" id="dist-view-meta-region">—</strong>
+              </div>
+              <div class="district-meta-item">
+                <span class="district-meta-label">Heritage Tradition</span>
+                <strong class="district-meta-value" id="dist-view-tradition">—</strong>
+              </div>
+              <div class="district-meta-item">
+                <span class="district-meta-label">Historical Period</span>
+                <strong class="district-meta-value" id="dist-view-period">—</strong>
+              </div>
+            </div>
+
+            <div class="district-highlights-block">
+              <h3 class="district-section-subtitle">Notable Landmarks in This District</h3>
+              <ul class="district-highlights-list" id="dist-view-highlights"></ul>
+            </div>
+
+            <div class="district-actions-row">
+              <a id="dist-view-3d-btn" href="#/3d-world" class="btn btn-terracotta btn-sm hidden">Explore 3D &rarr;</a>
+              <a id="dist-view-map-btn" href="#/map" class="btn btn-forest btn-sm">View on Map</a>
+              <a id="dist-view-plan-btn" href="#/roadmap" class="btn btn-stone btn-sm">Plan Trip &rarr;</a>
+              <a href="#/explore" class="btn btn-outline btn-sm">All Districts</a>
+            </div>
+          </section>
+
+          <section class="district-detail-card district-curated-card hidden" id="dist-view-curated-section" aria-label="Featured Destinations in This District">
+            <span class="explore-section-kicker">Featured in 3D Archive</span>
+            <h3 class="district-section-subtitle">Curated Destinations</h3>
+            <div class="district-curated-list" id="dist-view-curated-list"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: MAIN 3D HERITAGE EXPLORER (#/3d-world) -->
+    <div id="view-3d-world" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-world">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 class="mod-title">Virtual 3D World</h1>
+            <p class="mod-subtitle">Inspect authentic digital models of Karnataka’s monuments up close.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3D Filter Bar -->
+      <div class="filter-bar-wrap">
+        <div class="container">
+          <div class="filter-bar-inner">
+            <div class="search-row">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="world-search-input" class="search-input" placeholder="Search monuments by name, destination, or category...">
+              </div>
+            </div>
+
+            <!-- Architectural Category Filters -->
+            <div class="filter-pills-row" id="world-category-filters">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--color-muted-grey); text-transform: uppercase;">Category:</span>
+              <button class="filter-pill active" data-category="all">All 3D Models (13)</button>
+              <button class="filter-pill" data-category="temples">Temples &amp; Shrines</button>
+              <button class="filter-pill" data-category="royal">Palaces &amp; Pavilions</button>
+              <button class="filter-pill" data-category="monoliths">Monoliths</button>
+              <button class="filter-pill" data-category="domes">Domes &amp; Mausoleums</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monuments Grid -->
+      <div class="container">
+        <div class="monuments-grid" id="world-monuments-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: DESTINATION-SPECIFIC PAGE (#/3d-world/:destination) -->
+    <div id="view-destination" class="page-view hidden">
+      <!-- Breadcrumbs -->
+      <div class="breadcrumbs-bar">
+        <div class="container">
+          <ul class="breadcrumbs-list" id="dest-breadcrumbs">
+            <li class="breadcrumb-item"><a href="#/">Home</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-item"><a href="#/3d-world">3D World</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-current" id="dest-breadcrumb-name">Destination</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Destination Hero -->
+      <div class="dest-page-hero">
+        <div class="container">
+          <div class="dest-page-hero-grid">
+            <div>
+              <span class="tag-pill tag-sandstone" id="dest-page-tradition">Tradition</span>
+              <h1 class="page-banner-title" style="margin-top: 14px;" id="dest-page-title">
+                Destination Name <span id="dest-page-kannada" style="font-family: var(--font-kannada); font-weight: normal; color: var(--color-sandstone);"></span>
+              </h1>
+              <p class="page-banner-subtitle" id="dest-page-desc">
+                Destination factual description.
+              </p>
+              <div style="margin-top: 20px; font-size: 0.88rem; color: var(--color-sandstone);">
+                <strong id="dest-page-district">District</strong> • <span id="dest-page-stone">Stone Medium</span>
+              </div>
+              <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a id="dest-ask-ai-btn" href="#/ai-guide" class="btn btn-terracotta btn-sm">Ask AI Heritage Guide &rarr;</a>
+                <a id="dest-view-map-btn" href="#/map" class="btn btn-stone btn-sm">View on Heritage Map &rarr;</a>
+                <a id="dest-plan-trip-btn" href="#/roadmap" class="btn btn-forest btn-sm">Plan Trip Here &rarr;</a>
+                <button type="button" id="dest-listen-btn" class="btn btn-outline btn-sm" aria-pressed="false">Listen</button>
+              </div>
+            </div>
+            <div class="dest-page-hero-img-wrap">
+              <img id="dest-page-img" src="./dest_hampi.jpg" alt="Destination View" class="dest-page-hero-img">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Destination Monuments Section -->
+      <div class="container section-spacing" style="padding-top: 48px;">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-headline">Monuments & Structural Ensembles</h2>
+            <p class="section-subtitle">Select an available monument to launch the interactive 3D architectural viewer.</p>
+          </div>
+          <a href="#/3d-world" class="btn btn-outline btn-sm">&larr; Back to 3D World</a>
+        </div>
+
+        <div class="monuments-grid" id="dest-monuments-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <!-- Embedded Destination Historical Timeline -->
+        <section id="dest-timeline-section" class="dest-timeline-section hidden" aria-label="Destination Historical Timeline">
+          <div class="section-header-row" style="margin-bottom: 24px;">
+            <div>
+              <span class="section-label">HISTORICAL CHRONOLOGY</span>
+              <h2 class="section-headline" style="font-size: 1.9rem;">Key Dates &amp; Milestones</h2>
+              <p class="section-subtitle">Verified dynastic periods, patrons, and architectural milestones tied to this destination.</p>
+            </div>
+            <a id="dest-timeline-full-link" href="#/timeline" class="btn btn-stone btn-sm">Open Full Timeline &rarr;</a>
+          </div>
+          <div id="dest-timeline-list" class="tl-mini-grid">
+            <!-- Rendered dynamically by timeline.js -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 5: INDIVIDUAL MONUMENT & 3D MODEL PAGE (#/3d-world/:destination/:monument) -->
+    <div id="view-monument" class="page-view hidden">
+      <!-- Breadcrumbs -->
+      <div class="breadcrumbs-bar">
+        <div class="container">
+          <ul class="breadcrumbs-list" id="monument-breadcrumbs">
+            <li class="breadcrumb-item"><a href="#/">Home</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-item"><a href="#/3d-world">3D World</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-item" id="monument-breadcrumb-dest"><a href="#/3d-world/hampi">Hampi</a></li>
+            <li class="breadcrumb-separator">›</li>
+            <li class="breadcrumb-current" id="monument-breadcrumb-name">Stone Chariot</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Monument Page Header -->
+        <div class="monument-page-header">
+          <div class="monument-page-titles">
+            <span class="tag-pill tag-terracotta" id="monument-page-category">Temples & Shrines</span>
+            <h1 class="monument-page-name" id="monument-page-title" style="margin-top: 8px;">
+              Monument Name <span id="monument-page-kannada" class="monument-page-kannada"></span>
+            </h1>
+            <p class="monument-page-meta" id="monument-page-meta">
+              Hampi • Vijayanagara Empire • 16th Century CE
+            </p>
+          </div>
+
+          <!-- Monument Actions -->
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button type="button" id="monument-listen-btn" class="btn btn-outline" aria-pressed="false">Listen</button>
+            <a id="monument-ask-ai-btn" href="#/ai-guide" class="btn btn-terracotta">
+              Ask AI Guide &rarr;
+            </a>
+            <button id="monument-back-btn" class="btn btn-stone">
+              &larr; Back
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Viewer Container (Active when 3D model is available) -->
+        <div id="monument-3d-container" class="viewer-3d-card">
+          <div class="viewport-canvas-wrap" id="canvas-viewport">
+            <canvas id="webgl-canvas"></canvas>
+
+            <!-- Floating Controls Toolbar -->
+            <div class="viewer-floating-toolbar">
+              <button id="btn-reset-view" class="ctrl-btn" title="Reset Camera View (R)">
+                <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                <span>Reset View</span>
+              </button>
+              <button id="btn-auto-rotate" class="ctrl-btn" title="Toggle Auto Rotation (Space)">
+                <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                <span>Auto Rotate</span>
+              </button>
+              <button id="btn-fullscreen" class="ctrl-btn" title="Toggle Fullscreen">
+                <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                <span>Fullscreen</span>
+              </button>
+            </div>
+
+            <!-- Interaction Hints -->
+            <div class="viewer-hint-label">
+              <span>Orbit: Left Drag / Arrows</span> • <span>Pan: Right Drag</span> • <span>Zoom: Wheel / +/-</span> • <span>R: Reset • Space: Rotate</span>
+            </div>
+
+            <!-- Loading Spinner Overlay -->
+            <div id="viewer-loading-overlay" class="viewer-overlay hidden">
+              <div class="viewer-spinner"></div>
+              <div id="viewer-loading-msg" class="viewer-loading-text">Loading 3D Monument...</div>
+            </div>
+
+            <!-- Error Overlay with Retry -->
+            <div id="viewer-error-overlay" class="viewer-overlay hidden">
+              <div class="viewer-error-box">
+                <h4 class="viewer-error-title">Model Loading Error</h4>
+                <p id="viewer-error-msg" class="viewer-error-desc">Could not parse the 3D asset file.</p>
+                <button id="viewer-retry-btn" class="btn btn-terracotta btn-sm">Retry Loading</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architectural Anatomy Details -->
+          <div class="monument-anatomy-drawer">
+            <div class="anatomy-header">
+              <h3 class="anatomy-title">Architectural Anatomy & Structural Highlights</h3>
+              <span class="badge-available">AUTHENTIC 3D SCAN</span>
+            </div>
+            <p id="monument-anatomy-desc" style="font-size: 0.95rem; color: #3f443b; line-height: 1.65; margin-bottom: 24px;">
+              Monument description.
+            </p>
+            <div class="anatomy-points-grid" id="monument-anatomy-points">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Fallback View when 3D model is not yet available -->
+        <div id="monument-unavailable-container" class="unavailable-model-card hidden">
+          <div class="unavailable-icon">&#9651;</div>
+          <h2 class="unavailable-title">3D Model in Archival Preparation</h2>
+          <p class="unavailable-desc" id="monument-unavailable-desc">
+            The architectural 3D model for this monument is currently being scanned and processed. You can review its photographic details and historical significance above.
+          </p>
+          <div style="margin-top: 12px;">
+            <button id="unavailable-back-btn" class="btn btn-terracotta">
+              &larr; Return to Destination
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 6: AI HERITAGE GUIDE (#/ai-guide) — CLEAN CHATBOT -->
+    <div id="view-ai-guide" class="page-view hidden">
+      <section class="ai-chatbot-shell" aria-label="AI Heritage Guide Chat">
+        <div class="ai-chatbot-topbar">
+          <div class="ai-chatbot-topbar-left">
+            <h1 class="ai-chatbot-brand">AI Heritage Guide</h1>
+            <span id="ai-guide-monument-chip" class="ai-monument-chip hidden">
+              <span id="ai-guide-monument-chip-text">Monument</span>
+              <button type="button" id="ai-guide-monument-clear" class="ai-chip-close" title="Clear focus" aria-label="Clear monument focus">&times;</button>
+            </span>
+          </div>
+          <div class="ai-chatbot-topbar-right">
+            <label for="ai-guide-site-select" class="sr-only">Focus site</label>
+            <select id="ai-guide-site-select" class="ai-chat-scope-select" title="Filter conversation scope">
+              <option value="all">All Karnataka</option>
+            </select>
+            <button type="button" id="ai-guide-clear-btn" class="ai-chat-new-btn">New chat</button>
+          </div>
+        </div>
+
+        <div id="ai-guide-thread" class="ai-chatbot-thread" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="ai-chatbot-dock">
+          <div id="ai-guide-error" class="ai-guide-error hidden" role="alert"></div>
+          <form id="ai-guide-form" class="ai-chatbot-composer">
+            <textarea
+              id="ai-guide-input"
+              class="ai-chatbot-textarea"
+              rows="1"
+              maxlength="1200"
+              placeholder="Ask anything — history, temples, travel tips, food, or any question..."
+            ></textarea>
+            <button type="submit" id="ai-guide-submit-btn" class="ai-chatbot-send" aria-label="Send message" title="Send">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </form>
+          <p class="ai-chatbot-note">Grounded in Anvaya Nādu’s curated Karnataka heritage archive. Press Enter to send.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 7: INTERACTIVE KARNATAKA HERITAGE MAP (#/map) -->
+    <div id="view-map" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-map">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 class="mod-title">Heritage Map</h1>
+            <p class="mod-subtitle">Explore sites, nearby landmarks, and real driving circuits across Karnataka.</p>
+          </div>
+          <div class="mod-meta-metric">
+            <strong><span id="map-pinned-count">0</span> / <span id="map-total-count">95</span></strong>
+            <span>Pinned</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter & Map Controls Bar -->
+      <div class="filter-bar-wrap hmap-controls-bar">
+        <div class="container">
+          <div class="hmap-controls-stack">
+            <div class="ai-guide-controls-row">
+              <div class="filter-pills-row" id="map-filter-pills">
+                <span class="ai-control-label">Filter:</span>
+                <button type="button" class="filter-pill active" data-map-filter="all">All (95)</button>
+                <button type="button" class="filter-pill" data-map-filter="pinned">Pinned (<span id="map-filter-pinned-num">0</span>)</button>
+                <button type="button" class="filter-pill" data-map-filter="districts">Districts (31)</button>
+                <button type="button" class="filter-pill" data-map-filter="mvp">MVP Circuit</button>
+                <button type="button" class="filter-pill" data-map-filter="unesco">UNESCO</button>
+                <button type="button" class="filter-pill" data-map-filter="3d">3D Available</button>
+                <button type="button" class="filter-pill" data-map-filter="northern">Northern</button>
+                <button type="button" class="filter-pill" data-map-filter="central">Central</button>
+                <button type="button" class="filter-pill" data-map-filter="southern">Southern</button>
+                <button type="button" class="filter-pill" data-map-filter="coastal">Coastal</button>
+              </div>
+
+              <div class="filter-pills-row" id="map-type-pills">
+                <span class="ai-control-label">View:</span>
+                <button type="button" class="filter-pill active" data-map-type="roadmap">Map</button>
+                <button type="button" class="filter-pill" data-map-type="terrain">Terrain</button>
+                <button type="button" class="filter-pill" data-map-type="hybrid">Satellite</button>
+              </div>
+            </div>
+
+            <div class="hmap-district-filter-row">
+              <label for="map-district-select" class="ai-control-label">District (31):</label>
+              <select id="map-district-select" class="ai-site-select" aria-label="Filter heritage sites by Karnataka district">
+                <option value="all">All 31 Districts</option>
+              </select>
+              <span id="map-visible-summary" class="hmap-visible-summary">Showing 95 places (64 heritage sites + 31 districts) across 31 districts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Workspace -->
+      <div class="container hmap-section">
+        <div class="hmap-layout">
+          <!-- Left Sidebar: Directory & Route Planner -->
+          <aside class="hmap-sidebar" aria-label="Heritage Sites Directory">
+            <div class="hmap-sidebar-top">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="map-search-input" class="search-input" placeholder="Search site, district, dynasty, or Kannada...">
+              </div>
+              <div class="hmap-quick-actions hmap-pin-actions">
+                <button type="button" id="btn-plot-mvp-circuit" class="btn btn-terracotta btn-sm">MVP Circuit</button>
+                <button type="button" id="btn-pin-visible-sites" class="btn btn-forest btn-sm">Pin Visible</button>
+                <button type="button" id="btn-unpin-all-sites" class="btn btn-stone btn-sm">Unpin All</button>
+              </div>
+            </div>
+
+            <div id="map-destinations-list" class="hmap-destinations-list">
+              <!-- Populated dynamically by heritage-map.js -->
+            </div>
+
+            <!-- Point-to-Point & Multi-Pin Route Bar -->
+            <div class="hmap-route-builder">
+              <div class="hmap-detail-subhead">Calculate Driving Route</div>
+              <div class="hmap-route-selects">
+                <label class="hmap-route-field">
+                  <span class="hmap-route-field-label">Start Point</span>
+                  <select id="map-route-origin" class="ai-site-select" style="min-width: 0; width: 100%;" aria-label="Route Start Point"></select>
+                </label>
+                <label class="hmap-route-field">
+                  <span class="hmap-route-field-label">End Point</span>
+                  <select id="map-route-destination" class="ai-site-select" style="min-width: 0; width: 100%;" aria-label="Route End Point"></select>
+                </label>
+              </div>
+              <label class="hmap-route-pins-toggle" for="map-route-include-pins">
+                <input type="checkbox" id="map-route-include-pins" checked>
+                <span>Traverse all pinned stops along route</span>
+              </label>
+              <div id="map-route-pins-preview" class="hmap-route-pins-preview" aria-live="polite"></div>
+              <button type="button" id="btn-plot-custom-route" class="btn btn-forest btn-sm" style="width: 100%;">
+                Show Road Route &rarr;
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Main: Google Map Canvas + Route Summary + Location Detail Inspector -->
+          <div class="hmap-main-col">
+            <div id="map-error-box" class="ai-guide-error hidden" style="margin: 0;" role="alert"></div>
+            <div id="map-status-note" class="map-status-note hidden" role="status"></div>
+
+            <div class="hmap-canvas-card">
+              <div class="hmap-canvas-header">
+                <span class="hmap-canvas-legend">
+                  <span class="hmap-legend-dot mvp"></span> MVP Circuit
+                  <span class="hmap-legend-dot std"></span> Heritage Site
+                  <span class="hmap-legend-dot district"></span> District
+                  <span class="hmap-legend-dot poi"></span> Nearby POI
+                </span>
+                <button type="button" id="btn-fit-map" class="btn btn-stone btn-sm">Fit Pinned Sites</button>
+              </div>
+              <div id="heritage-map-canvas" class="heritage-map-canvas" aria-label="Interactive Google Map of Karnataka Heritage Sites"></div>
+            </div>
+
+            <div id="map-route-summary" class="hmap-route-summary hidden"></div>
+
+            <div id="map-detail-panel" class="hmap-detail-panel">
+              <!-- Populated dynamically by heritage-map.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 8: INTERACTIVE HISTORICAL TIMELINES (#/timeline) -->
+    <div id="view-timeline" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-timeline">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 class="mod-title">Historical Timelines</h1>
+            <p class="mod-subtitle">From early Chalukya rock-cut shrines to Vijayanagara and UNESCO recognition.</p>
+          </div>
+          <div class="mod-meta-metric">
+            <strong id="tl-visible-count">—</strong>
+            <span>450 CE – 2023 CE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter & Walkthrough Controls Bar -->
+      <div class="filter-bar-wrap tl-controls-bar">
+        <div class="container">
+          <div class="tl-controls-row">
+            <div class="ai-control-group">
+              <label for="tl-site-select" class="ai-control-label">Destination:</label>
+              <select id="tl-site-select" class="ai-site-select">
+                <option value="all">All Karnataka Chronology</option>
+              </select>
+            </div>
+
+            <div class="tl-step-controls" aria-label="Timeline Navigation Controls">
+              <button type="button" id="tl-btn-prev" class="btn btn-stone btn-sm">&larr; Prev</button>
+              <span id="tl-step-counter" class="tl-step-counter">0 / 0</span>
+              <button type="button" id="tl-btn-next" class="btn btn-stone btn-sm">Next &rarr;</button>
+            </div>
+          </div>
+
+          <div class="filter-pills-row tl-era-row" id="tl-era-pills">
+            <!-- Populated dynamically by timeline.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Timeline Workspace -->
+      <div class="container tl-section">
+        <!-- Compact Horizontal Chronology Rail (open strip, no nested box) -->
+        <section class="tl-rail-card" aria-label="Chronology Rail">
+          <div class="tl-rail-header">
+            <span class="tl-rail-label">Chronology</span>
+            <span class="tl-rail-hint">Select a date or step with Prev / Next</span>
+          </div>
+          <div id="tl-chronology-rail" class="tl-chronology-rail">
+            <!-- Populated dynamically by timeline.js -->
+          </div>
+        </section>
+
+        <!-- Active Milestone Editorial Spotlight -->
+        <section id="tl-spotlight-card" class="tl-spotlight-card" aria-live="polite">
+          <!-- Populated dynamically by timeline.js -->
+        </section>
+
+        <!-- Vertical Chronological Index -->
+        <section class="tl-spine-section" aria-label="Full Chronological Sequence">
+          <div class="tl-spine-header">
+            <h2 class="tl-spine-heading">Full Chronological Sequence</h2>
+            <p class="tl-spine-subheading">Click any milestone below to bring it into the spotlight above.</p>
+          </div>
+          <div id="tl-vertical-spine" class="tl-vertical-spine">
+            <!-- Populated dynamically by timeline.js -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 9: AI TRAVEL ROADMAP (#/roadmap) -->
+    <div id="view-roadmap" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-roadmap">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 class="mod-title">Travel Roadmap</h1>
+            <p class="mod-subtitle">Build a paced, day-by-day Karnataka itinerary with clear stop rationales.</p>
+          </div>
+          <div class="mod-meta-metric">
+            <strong id="tp-stat-days">3d</strong>
+            <span id="tp-stat-budget">₹12,000</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container tp-section">
+        <!-- Quick-Start Trail Presets -->
+        <section class="tp-presets-section" aria-label="Personalized Heritage Trail Presets">
+          <div class="tp-presets-head">
+            <span class="tp-section-kicker">Quick-start trails</span>
+            <span class="tp-presets-hint">Optional — click one to pre-fill the planner below</span>
+          </div>
+          <div id="tp-trail-presets" class="tp-presets-grid">
+            <!-- Populated dynamically by trip-planner.js -->
+          </div>
+        </section>
+
+        <!-- Primary Trip Request Form (essentials visible; fine-tuning collapsible) -->
+        <form id="tp-form" class="tp-form-card">
+          <div class="tp-form-grid">
+            <div class="tp-field">
+              <label for="tp-origin" class="ai-control-label">From</label>
+              <input id="tp-origin" type="text" class="tp-input" value="Bengaluru" maxlength="80" placeholder="e.g., Bengaluru, Mysuru" required>
+            </div>
+
+            <div class="tp-field">
+              <label for="tp-destination" class="ai-control-label">Destination</label>
+              <select id="tp-destination" class="ai-site-select tp-select"></select>
+            </div>
+
+            <div class="tp-field">
+              <label for="tp-days" class="ai-control-label">Days</label>
+              <input id="tp-days" type="number" class="tp-input" min="1" max="7" value="3" required>
+            </div>
+
+            <div class="tp-field">
+              <label for="tp-travellers" class="ai-control-label">Travellers</label>
+              <input id="tp-travellers" type="number" class="tp-input" min="1" max="12" value="3" required>
+            </div>
+
+            <div class="tp-field">
+              <label for="tp-budget" class="ai-control-label">Budget (₹ INR)</label>
+              <input id="tp-budget" type="number" class="tp-input" min="1000" max="500000" step="500" value="12000" required>
+            </div>
+          </div>
+
+          <div class="tp-core-action-row">
+            <div class="tp-pill-group">
+              <span class="ai-control-label">Pace:</span>
+              <div id="tp-pace-pills" class="filter-pills-row">
+                <button type="button" class="filter-pill" data-pace="relaxed">Relaxed</button>
+                <button type="button" class="filter-pill active" data-pace="balanced">Balanced</button>
+                <button type="button" class="filter-pill" data-pace="packed">Packed</button>
+              </div>
+            </div>
+            <div class="tp-core-buttons">
+              <button type="button" id="tp-reset-btn" class="btn btn-stone">Reset</button>
+              <button type="submit" id="tp-submit-btn" class="btn btn-terracotta">Generate AI Roadmap &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Progressive Disclosure for Interests, Food & Senior Mode -->
+          <details id="tp-advanced-options" class="tp-disclosure">
+            <summary class="tp-disclosure-summary">
+              <span class="tp-disclosure-title">Customize interests, food &amp; senior access</span>
+              <span id="tp-options-summary" class="tp-disclosure-meta">Optional</span>
+            </summary>
+
+            <div class="tp-disclosure-body">
+              <div class="tp-pill-group">
+                <span class="ai-control-label">Interests:</span>
+                <div id="tp-interests-pills" class="filter-pills-row"></div>
+              </div>
+
+              <div class="tp-general-food-row" aria-label="Food Preferences">
+                <div class="tp-pill-group">
+                  <span class="ai-control-label">Food Preference:</span>
+                  <div id="tp-food-pills" class="filter-pills-row"></div>
+                </div>
+                <div class="tp-field tp-food-notes-field">
+                  <label for="tp-food-notes" class="ai-control-label">Dietary Note (Optional)</label>
+                  <input id="tp-food-notes" type="text" class="tp-input" maxlength="120" placeholder="e.g., low spice, pure veg lunch, early dinner">
+                </div>
+              </div>
+
+              <div class="tp-senior-banner">
+                <label class="tp-senior-toggle" for="tp-senior-mode">
+                  <input type="checkbox" id="tp-senior-mode">
+                  <span>
+                    <strong>Senior Citizen Package Mode</strong>
+                    <small>Prioritize low-step routes and check helper, wheelchair, seating, rest stops, and medical access per stop.</small>
+                  </span>
+                </label>
+
+                <div id="tp-senior-options" class="tp-senior-options hidden" aria-label="Specific Senior Care Priorities">
+                  <div class="tp-pill-group">
+                    <span class="ai-control-label">Facilities to Check &amp; Prioritize:</span>
+                    <div id="tp-senior-needs-pills" class="filter-pills-row"></div>
+                  </div>
+                  <p class="tp-senior-checklist-note">
+                    Each generated stop will show Available / Partial / Not Available status for your priorities.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div id="tp-error-box" class="ai-guide-error hidden" role="alert"></div>
+        </form>
+
+        <!-- Generated Itinerary Output -->
+        <div id="tp-results-area" aria-live="polite">
+          <!-- Populated dynamically by trip-planner.js -->
+        </div>
+
+        <!-- Collapsible Selected Area Facility Availability & Emergency Helplines -->
+        <details class="tp-card tp-disclosure-card">
+          <summary class="tp-disclosure-summary tp-disclosure-card-summary">
+            <span class="tp-disclosure-title">Area Facilities &amp; Emergency Helplines</span>
+            <span class="tp-disclosure-meta">Show directory</span>
+          </summary>
+          <section id="tp-emergency-directory" class="tp-emergency-directory" aria-label="Selected Area Facility Availability and Emergency Helplines">
+            <!-- Populated dynamically by trip-planner.js -->
+          </section>
+        </details>
+      </div>
+    </div>
+
+    <!-- VIEW 10: AI BUDGET PLANNER (#/budget) -->
+    <div id="view-budget" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-budget">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 id="bg-summary-title" class="mod-title">Budget Planner</h1>
+            <p id="bg-summary-subtitle" class="mod-subtitle">Illustrative 6-category cost estimate for your Karnataka trip.</p>
+          </div>
+          <div class="mod-meta-metric mod-meta-metric-emphasis">
+            <strong id="bg-total-value">₹12,000</strong>
+            <span><span id="bg-per-person-value">₹4,000</span> / person · <span id="bg-per-day-value">₹4,000</span> / day</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="container tp-section">
+        <!-- Live Controls Card -->
+        <section class="tp-card bg-controls-card" aria-label="Budget Parameters">
+          <div class="bg-params-grid">
+            <div class="tp-field">
+              <label for="bg-travellers-input" class="ai-control-label">Travellers</label>
+              <input id="bg-travellers-input" type="number" class="tp-input" min="1" max="12" value="3">
+            </div>
+            <div class="tp-field">
+              <label for="bg-days-input" class="ai-control-label">Duration (Days)</label>
+              <input id="bg-days-input" type="number" class="tp-input" min="1" max="7" value="3">
+            </div>
+            <div class="tp-field">
+              <label for="bg-target-input" class="ai-control-label">Target Budget (₹ INR)</label>
+              <input id="bg-target-input" type="number" class="tp-input" min="1000" max="500000" step="500" value="12000">
+            </div>
+            <div class="tp-field">
+              <span class="ai-control-label">Illustrative Tier Preset</span>
+              <div id="bg-tier-pills" class="filter-pills-row">
+                <button type="button" class="filter-pill" data-tier="student">Student / Rail</button>
+                <button type="button" class="filter-pill" data-tier="balanced">Balanced</button>
+                <button type="button" class="filter-pill" data-tier="comfort">Comfort</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-status-strip">
+            <span id="bg-delta-badge" class="tp-delta-pill ok">Within Target</span>
+            <span id="bg-delta-text" class="bg-delta-text">₹0 remaining below your target</span>
+            <div class="bg-strip-actions">
+              <button type="button" id="bg-reset-btn" class="btn btn-stone btn-sm">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Proportional Breakdown Bar + Interactive Category Rows -->
+        <section class="tp-card" aria-label="Category Cost Breakdown">
+          <div class="tp-card-head">
+            <h2 class="tp-card-title">6-Category Cost Breakdown (INR)</h2>
+            <span class="tp-card-sub">Slide or edit any amount to recalculate per-person &amp; per-day totals</span>
+          </div>
+          <div id="bg-stacked-bar" class="bg-stacked-bar" role="img" aria-label="Proportional budget breakdown bar"></div>
+          <div id="bg-categories-list" class="bg-categories-list"></div>
+          <p class="tp-disclaimer" style="margin-top: 16px;">
+            Illustrative planning estimates only. Verify live transport fares, hotel rates, and ASI monument entry fees before confirming bookings.
+          </p>
+        </section>
+
+        <!-- AI Optimization Tips (shown when linked to an AI plan) -->
+        <section id="bg-tips-card" class="tp-card hidden" aria-label="AI Cost Optimization Tips">
+          <div class="tp-card-head">
+            <h2 class="tp-card-title">AI Cost &amp; Pacing Tips</h2>
+            <span class="tp-card-sub">From your active travel roadmap</span>
+          </div>
+          <ul id="bg-tips-list" class="tp-tips-list"></ul>
+        </section>
+
+        <!-- Bottom Progression Action to AI Travel Roadmap -->
+        <div class="tp-card" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: linear-gradient(135deg, #FCF9F4 0%, #F4EDE2 100%); border-color: #D8C9B4; margin-top: 24px;">
+          <div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.2rem; color: #0f172a; margin: 0 0 4px;">Ready to build your stop-by-stop journey?</h3>
+            <p style="font-size: 0.88rem; color: #334155; margin: 0;">Take your budget settings directly into the AI Travel Roadmap planner.</p>
+          </div>
+          <a href="#/roadmap" class="btn btn-terracotta btn-sm">Proceed to AI Travel Roadmap &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 11: HERITAGE STORIES EDITORIAL AUDIO PLAYER (#/stories) -->
+    <div id="view-stories" class="page-view hidden sp-shell" aria-label="Heritage Stories Podcast Player">
+      <div class="sp-workspace">
+
+        <!-- Left Library Sidebar -->
+        <aside class="sp-sidebar" aria-label="Heritage Podcast Library">
+          <div class="sp-sidebar-head">
+            <div class="sp-library-title-row">
+              <svg class="sp-library-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              <span class="sp-library-title">Your Library</span>
+            </div>
+            <span id="sp-library-count" class="sp-library-count">10 shows</span>
+          </div>
+
+          <div class="sp-search-wrap">
+            <svg class="sp-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="sp-search-input"
+              class="sp-search-input"
+              placeholder="Search shows or sites..."
+              aria-label="Search heritage podcast shows"
+            >
+          </div>
+
+          <div id="sp-filter-row" class="sp-filter-row" role="tablist" aria-label="Filter podcasts">
+            <button type="button" class="sp-filter-chip active" data-sp-filter="all" role="tab" aria-selected="true">All (10)</button>
+            <button type="button" class="sp-filter-chip" data-sp-filter="saved" role="tab" aria-selected="false">Following</button>
+            <button type="button" class="sp-filter-chip" data-sp-filter="unesco" role="tab" aria-selected="false">UNESCO</button>
+            <button type="button" class="sp-filter-chip" data-sp-filter="northern" role="tab" aria-selected="false">Northern</button>
+            <button type="button" class="sp-filter-chip" data-sp-filter="central" role="tab" aria-selected="false">Central</button>
+            <button type="button" class="sp-filter-chip" data-sp-filter="southern" role="tab" aria-selected="false">Southern</button>
+            <button type="button" class="sp-filter-chip" data-sp-filter="ai" role="tab" aria-selected="false">AI Created</button>
+          </div>
+
+          <div id="sp-library-list" class="sp-library-list" aria-label="Podcast episodes list"></div>
+        </aside>
+
+        <!-- Main Podcast Stage -->
+        <div class="sp-main">
+          <!-- Atmospheric Show Hero Banner -->
+          <section id="doc-player-card" class="sp-hero" aria-label="Active Heritage Podcast Show">
+            <div class="sp-hero-content">
+              <div class="sp-hero-art-wrap">
+                <img id="sp-hero-cover" src="./dest_hampi.jpg" alt="Hampi cover art" class="sp-hero-cover">
+              </div>
+              <div class="sp-hero-meta">
+                <div class="sp-hero-kicker">
+                  <span id="doc-edition-pill">Podcast Show · ~4 min</span>
+                </div>
+                <h1 id="doc-doc-title" class="sp-hero-title">Hampi: Stones of Vijayanagara</h1>
+                <div id="doc-doc-kannada" class="sp-hero-kannada">ಹಂಪಿ: ವಿಜಯನಗರದ ಶಿಲಾಕಾವ್ಯ</div>
+                <p id="doc-doc-subtitle" class="sp-hero-desc"></p>
+                <div class="sp-hero-byline">
+                  <span class="sp-byline-brand">Anvaya Nādu Audio</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="sp-hero-site-name">Hampi</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="doc-chapter-counter">Chapter 1 / 5</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- AI Interpretation Disclosure (only shown for AI-generated editions) -->
+          <div id="doc-interpretation-notice" class="sp-ai-notice hidden" role="note">
+            <strong>AI-Generated Interpretation:</strong> This narration script was synthesized from Anvaya Nādu’s archive records and is clearly labeled as an AI interpretation.
+          </div>
+
+          <!-- Audio Action Bar -->
+          <div class="sp-action-bar">
+            <div class="sp-action-left">
+              <button type="button" id="doc-btn-play" class="sp-play-circle-lg" aria-label="Play current chapter">
+                <svg class="sp-icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <svg class="sp-icon-pause hidden" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+              </button>
+              <button type="button" id="sp-follow-btn" class="sp-follow-btn" aria-pressed="false">Follow</button>
+              <button type="button" id="doc-btn-prev" class="sp-icon-btn" title="Previous chapter" aria-label="Previous chapter">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><rect x="5" y="5" width="2.5" height="14" rx="1"></rect></svg>
+              </button>
+              <button type="button" id="doc-btn-next" class="sp-icon-btn" title="Next chapter" aria-label="Next chapter">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><rect x="16.5" y="5" width="2.5" height="14" rx="1"></rect></svg>
+              </button>
+              <button type="button" id="doc-btn-mute" class="sp-ghost-btn" aria-label="Toggle narration audio">Audio: On</button>
+              <select id="doc-speed-select" class="sp-speed-select" aria-label="Narration playback speed">
+                <option value="0.9">0.9×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.15">1.15×</option>
+                <option value="1.25">1.25×</option>
+              </select>
+            </div>
+            <div id="doc-chapter-links" class="sp-action-links"></div>
+          </div>
+
+          <div class="sp-now-meta">
+            <span id="doc-stage-eyebrow" class="sp-now-eyebrow">Chapter 01 · The Beginning</span>
+            <span aria-hidden="true">·</span>
+            <span id="doc-stage-period" class="sp-now-period">1336 CE – 1400 CE</span>
+            <span aria-hidden="true">·</span>
+            <span id="doc-auth-badge" class="sp-now-auth">Archive Narration</span>
+            <span class="sp-now-status-sep" aria-hidden="true">—</span>
+            <span id="doc-speech-status" class="sp-now-status">Paused — press Play to start listening.</span>
+          </div>
+
+          <!-- Hidden top inline fill kept in sync with bottom bar -->
+          <div class="sp-inline-track" aria-hidden="true">
+            <div id="doc-progress-fill" class="sp-inline-fill"></div>
+          </div>
+
+          <!-- Episode Tracklist (5 Chapters) -->
+          <section class="sp-tracklist-section" aria-label="Show Chapters">
+            <div class="sp-tracklist-header">
+              <span>#</span>
+              <span>Chapter</span>
+              <span class="sp-col-period">Period</span>
+              <span class="sp-col-dur">Time</span>
+            </div>
+            <div id="doc-chapters-strip" class="sp-tracklist"></div>
+          </section>
+
+          <!-- Transcript & Historical Notes Grid -->
+          <section id="sp-transcript-section" class="sp-details-grid" aria-label="Episode Transcript and Context">
+            <div class="sp-panel">
+              <div class="sp-panel-head">
+                <h2 class="sp-panel-title">Transcript</h2>
+                <span id="doc-stage-title" class="sp-panel-sub">Chapter Title</span>
+              </div>
+              <p id="doc-script-text" class="sp-transcript-text"></p>
+              <div id="doc-source-note" class="sp-source-note"></div>
+            </div>
+            <div class="sp-panel sp-panel-notes">
+              <div class="sp-panel-head">
+                <h2 class="sp-panel-title">Historical Notes</h2>
+                <span class="sp-panel-sub">Key context</span>
+              </div>
+              <ul id="doc-verified-notes" class="sp-notes-list"></ul>
+            </div>
+          </section>
+
+          <!-- Browse All 10 Heritage Podcasts Grid -->
+          <section class="sp-shelf-section" aria-label="All Heritage Podcast Shows">
+            <div class="sp-shelf-head">
+              <div>
+                <h2 class="sp-shelf-title">All Heritage Podcasts</h2>
+                <span id="sp-shelf-subtitle" class="sp-shelf-sub">10 curated five-chapter audio shows</span>
+              </div>
+              <div class="sp-show-nav-btns">
+                <button type="button" id="sp-prev-show-btn" class="sp-ghost-btn sp-nav-show-btn" aria-label="Previous show">&larr; Prev Show</button>
+                <button type="button" id="sp-next-show-btn" class="sp-ghost-btn sp-nav-show-btn" aria-label="Next show">Next Show &rarr;</button>
+              </div>
+            </div>
+            <div id="doc-edition-shelf" class="sp-card-grid"></div>
+          </section>
+
+          <!-- Custom AI Narration Script Generator -->
+          <section class="sp-gen-card" aria-label="Generate Custom AI Narration">
+            <div class="sp-gen-head">
+              <div>
+                <h2 class="sp-gen-title">Create a Custom 5-Chapter Audio Story</h2>
+                <p class="sp-gen-sub">Generate a fresh archive-grounded narration script for any Karnataka heritage destination.</p>
+              </div>
+              <span class="sp-gen-kicker">AI Narration</span>
+            </div>
+
+            <form id="doc-gen-form" class="sp-gen-grid">
+              <div class="sp-field">
+                <label for="doc-gen-site" class="sp-label">Destination</label>
+                <select id="doc-gen-site" class="sp-input"></select>
+              </div>
+              <div class="sp-field">
+                <label for="doc-gen-style" class="sp-label">Narration Tone</label>
+                <select id="doc-gen-style" class="sp-input">
+                  <option value="storyteller">Warm Storyteller</option>
+                  <option value="scholarly">Scholarly Curator</option>
+                  <option value="student">Simple / Student Guide</option>
+                </select>
+              </div>
+              <div class="sp-field">
+                <label for="doc-gen-focus" class="sp-label">Optional Focus</label>
+                <input id="doc-gen-focus" type="text" class="sp-input" maxlength="120" placeholder="e.g., water systems, inscriptions, sculpture">
+              </div>
+              <div class="sp-field sp-field-submit">
+                <button type="submit" id="doc-gen-btn" class="sp-generate-btn">Generate Story</button>
+              </div>
+            </form>
+            <div id="doc-gen-error" class="sp-gen-error hidden" role="alert"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Now-Playing Bar -->
+      <footer class="sp-player-bar" role="region" aria-label="Now Playing Controls">
+        <div class="sp-pb-left">
+          <img id="sp-pb-art" src="./dest_hampi.jpg" alt="" class="sp-pb-art">
+          <div class="sp-pb-info">
+            <div id="sp-pb-chapter" class="sp-pb-chapter">Granite Hills &amp; the Founding Vision</div>
+            <div id="sp-pb-show" class="sp-pb-show">Hampi: Stones of Vijayanagara</div>
+          </div>
+        </div>
+
+        <div class="sp-pb-center">
+          <div class="sp-pb-controls">
+            <button type="button" id="sp-pb-prev" class="sp-pb-icon-btn" title="Previous chapter" aria-label="Previous chapter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><rect x="5" y="5" width="2.5" height="14" rx="1"></rect></svg>
+            </button>
+            <button type="button" id="sp-pb-play" class="sp-pb-play-btn" aria-label="Play or pause narration">
+              <svg class="sp-icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"></polygon></svg>
+              <svg class="sp-icon-pause hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+            </button>
+            <button type="button" id="sp-pb-next" class="sp-pb-icon-btn" title="Next chapter" aria-label="Next chapter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><rect x="16.5" y="5" width="2.5" height="14" rx="1"></rect></svg>
+            </button>
+          </div>
+          <div class="sp-pb-progress-row">
+            <span id="sp-pb-elapsed" class="sp-pb-time">0:00</span>
+            <div id="sp-pb-bar" class="sp-pb-bar" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Chapter progress">
+              <div id="sp-pb-fill" class="sp-pb-fill"></div>
+            </div>
+            <span id="sp-pb-total" class="sp-pb-time">0:35</span>
+          </div>
+        </div>
+
+        <div class="sp-pb-right">
+          <button type="button" id="sp-pb-transcript-btn" class="sp-pb-icon-btn" title="Jump to transcript" aria-label="Jump to transcript">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          </button>
+          <button type="button" id="sp-pb-mute" class="sp-pb-icon-btn" title="Mute or unmute narration" aria-label="Mute or unmute narration">
+            <svg class="sp-icon-vol-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <svg class="sp-icon-vol-off hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          </button>
+          <select id="sp-pb-speed" class="sp-pb-speed" aria-label="Playback speed">
+            <option value="0.9">0.9×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.15">1.15×</option>
+            <option value="1.25">1.25×</option>
+          </select>
+        </div>
+      </footer>
+    </div>
+
+    <!-- VIEW 12: FUTURE TEAMMATE MODULE INTEGRATION VIEW (#/modules/:name) -->
+    <div id="view-module" class="page-view hidden">
+      <div class="container module-integration-container">
+        <div class="integration-box">
+          <span class="integration-status-tag">TEAMMATE MODULE INTEGRATION POINT</span>
+          <h1 class="integration-title" id="module-integration-title">Module Title</h1>
+          <div class="integration-divider"></div>
+          <p class="integration-desc" id="module-integration-desc">
+            This module is reserved for upcoming team platform features. In accordance with the system scope, the 3D Virtual Heritage Explorer and Heritage Index are active.
+          </p>
+          <div style="display: flex; gap: 14px; margin-top: 12px;">
+            <a href="#/3d-world" class="btn btn-terracotta">Explore 3D World &rarr;</a>
+            <a href="#/" class="btn btn-outline">Return to Homepage</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 13: SETTINGS & ACCESSIBILITY (#/settings) -->
+    <div id="view-settings" class="page-view hidden">
+      <header class="mod-header mod-art mod-art-settings">
+        <div class="container mod-header-inner">
+          <div>
+            <h1 class="mod-title">Settings</h1>
+            <p class="mod-subtitle">Manage accessibility, read-aloud audio, and 3D viewing preferences.</p>
+          </div>
+          <div>
+            <button type="button" id="settings-back-btn" class="btn btn-stone btn-sm">&larr; Back</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="container settings-section">
+        <div class="settings-layout">
+          <aside class="settings-nav" aria-label="Settings Categories">
+            <button type="button" class="settings-nav-item active" data-settings-tab="all">All Settings</button>
+            <button type="button" class="settings-nav-item" data-settings-tab="accessibility">Accessibility</button>
+            <button type="button" class="settings-nav-item" data-settings-tab="audio">Audio &amp; Read-Aloud</button>
+            <button type="button" class="settings-nav-item" data-settings-tab="viewer">3D Viewer</button>
+            <button type="button" class="settings-nav-item" data-settings-tab="data">Saved Data</button>
+          </aside>
+
+          <div class="settings-panels">
+            <!-- Setting Group 1: Accessibility -->
+            <section class="tp-card settings-card" data-settings-section="accessibility" aria-labelledby="settings-a11y-heading">
+              <div class="settings-card-head">
+                <div>
+                  <span class="section-label">SETTING • DISPLAY &amp; READING</span>
+                  <h2 id="settings-a11y-heading" class="settings-card-title">Accessibility</h2>
+                  <p class="settings-card-desc">Customize text sizing, contrast, reading spacing, and motion comfort across every page.</p>
+                </div>
+                <span id="settings-a11y-status" class="settings-status-badge" aria-live="polite">Saved automatically</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-copy">
+                  <strong>Text Size</strong>
+                  <span>Scale typography across articles, timelines, and guides.</span>
+                </div>
+                <div class="a11y-scale-row settings-scale-row" role="group" aria-label="Text Size">
+                  <button type="button" class="a11y-opt-pill active" data-a11y-scale="normal" aria-pressed="true">Normal</button>
+                  <button type="button" class="a11y-opt-pill" data-a11y-scale="large" aria-pressed="false">Large</button>
+                  <button type="button" class="a11y-opt-pill" data-a11y-scale="xl" aria-pressed="false">Extra Large</button>
+                </div>
+              </div>
+
+              <div class="settings-toggle-list">
+                <button type="button" id="a11y-opt-contrast" class="a11y-toggle-row settings-toggle-row" aria-pressed="false">
+                  <span class="settings-toggle-copy">
+                    <strong>High Contrast</strong>
+                    <small>Crisp pure-white cards with high-contrast borders and dark ink text.</small>
+                  </span>
+                  <span class="a11y-toggle-pill">Off / On</span>
+                </button>
+
+                <button type="button" id="a11y-opt-dyslexia" class="a11y-toggle-row settings-toggle-row" aria-pressed="false">
+                  <span class="settings-toggle-copy">
+                    <strong>Dyslexia-Friendly Spacing</strong>
+                    <small>Increases letter spacing, word spacing, and paragraph line height for easier scanning.</small>
+                  </span>
+                  <span class="a11y-toggle-pill">Off / On</span>
+                </button>
+
+                <button type="button" id="a11y-opt-motion" class="a11y-toggle-row settings-toggle-row" aria-pressed="false">
+                  <span class="settings-toggle-copy">
+                    <strong>Reduce Motion</strong>
+                    <small>Minimizes page transitions, hero reel animation, and automatic 3D rotation.</small>
+                  </span>
+                  <span class="a11y-toggle-pill">Off / On</span>
+                </button>
+              </div>
+
+              <div class="settings-card-foot">
+                <button type="button" id="a11y-reset-btn" class="a11y-reset-btn">Reset Accessibility to Default</button>
+              </div>
+            </section>
+
+            <!-- Setting Group 2: Audio & Read-Aloud -->
+            <section class="tp-card settings-card" data-settings-section="audio" aria-labelledby="settings-audio-heading">
+              <div class="settings-card-head">
+                <div>
+                  <span class="section-label">SETTING • VOICE &amp; NARRATION</span>
+                  <h2 id="settings-audio-heading" class="settings-card-title">Audio &amp; Read-Aloud</h2>
+                  <p class="settings-card-desc">Control speech playback speed when using the Listen buttons on destinations, monuments, and AI Guide responses.</p>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-copy">
+                  <strong>Read-Aloud Speed</strong>
+                  <span>Applies to spoken destination, monument, and AI guide narration.</span>
+                </div>
+                <div class="a11y-scale-row settings-scale-row" role="group" aria-label="Read-Aloud Speed">
+                  <button type="button" class="a11y-opt-pill" data-setting-speech-rate="0.88" aria-pressed="false">0.9&times; Gentle</button>
+                  <button type="button" class="a11y-opt-pill active" data-setting-speech-rate="0.96" aria-pressed="true">1.0&times; Standard</button>
+                  <button type="button" class="a11y-opt-pill" data-setting-speech-rate="1.15" aria-pressed="false">1.15&times; Brisk</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Setting Group 3: 3D Viewer -->
+            <section class="tp-card settings-card" data-settings-section="viewer" aria-labelledby="settings-viewer-heading">
+              <div class="settings-card-head">
+                <div>
+                  <span class="section-label">SETTING • ARCHITECTURAL INSPECTOR</span>
+                  <h2 id="settings-viewer-heading" class="settings-card-title">3D Viewer</h2>
+                  <p class="settings-card-desc">Choose how monument models behave when opened in the Virtual 3D World.</p>
+                </div>
+              </div>
+
+              <div class="settings-toggle-list">
+                <button type="button" id="setting-auto-rotate" class="a11y-toggle-row settings-toggle-row" aria-pressed="false">
+                  <span class="settings-toggle-copy">
+                    <strong>Auto-Rotate on Model Load</strong>
+                    <small>Gently orbits each 3D monument on open (paused automatically if Reduce Motion is active).</small>
+                  </span>
+                  <span class="a11y-toggle-pill">Off / On</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Setting Group 4: Saved Data -->
+            <section class="tp-card settings-card" data-settings-section="data" aria-labelledby="settings-data-heading">
+              <div class="settings-card-head">
+                <div>
+                  <span class="section-label">SETTING • BROWSER STORAGE</span>
+                  <h2 id="settings-data-heading" class="settings-card-title">Saved Preferences &amp; Drafts</h2>
+                  <p class="settings-card-desc">Preferences are stored locally in your browser without requiring an account.</p>
+                </div>
+              </div>
+
+              <div class="settings-data-actions">
+                <button type="button" id="settings-reset-all-btn" class="btn btn-stone btn-sm">Reset All Settings</button>
+                <button type="button" id="settings-clear-drafts-btn" class="btn btn-outline btn-sm">Clear Saved Trip &amp; Story Drafts</button>
+                <span id="settings-data-status" class="settings-data-status" aria-live="polite"></span>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       3. EXPANSION / INFO MODAL FOR COMING SOON MONUMENTS
+       ========================================================================= -->
+  <div id="info-modal" class="viewer-overlay hidden" style="position: fixed; z-index: 2000; background-color: rgba(5, 7, 11, 0.86);">
+    <div class="viewer-error-box" style="border-color: var(--color-gold); max-width: 500px; text-align: left;">
+      <span class="tag-pill tag-sandstone" style="margin-bottom: 12px;">ARCHITECTURAL ARCHIVE EXPANSION</span>
+      <h3 class="viewer-error-title" id="info-modal-title" style="color: var(--color-heritage-green);">3D Model in Preparation</h3>
+      <p id="info-modal-text" class="viewer-error-desc" style="line-height: 1.6; margin-bottom: 24px;">
+        To explore this structure in 3D, add its corresponding GLB file to the project folder and map it in <code>catalog.js</code>.
+      </p>
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button id="info-modal-close-btn" class="btn btn-stone btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. GLOBAL FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-lockup">
+            <div class="footer-logo-wrap">
+              <img src="./public/assets/aistudio/file_00000000ffd082118deb0b8000ab3c2a_540d7910.png" alt="Anvaya Nādu Logo" class="footer-logo-img">
+            </div>
+            <div>
+              <div class="footer-brand-title">Anvaya Nādu</div>
+              <div class="footer-brand-sub">ಅನ್ವಯ ನಾಡು • Karnataka Heritage</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            A digital cultural archive and architectural exploration platform dedicated to the living stonecraft, dynasties, and monuments of Karnataka.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Exploration</h4>
+          <ul class="footer-links-list">
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/explore">Explore Karnataka</a></li>
+            <li><a href="#/map">Interactive Heritage Map</a></li>
+            <li><a href="#/3d-world">3D Heritage World</a></li>
+            <li><a href="#/ai-guide">AI Heritage Guide</a></li>
+            <li><a href="#/timeline">Historical Timelines</a></li>
+            <li><a href="#/3d-world/hampi">Hampi Ensembles</a></li>
+            <li><a href="#/3d-world/belur">Belur Soapstone</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Active 3D Models</h4>
+          <ul class="footer-links-list">
+            <li><a href="#/3d-world/hampi/stone-chariot">Stone Chariot of Vittala</a></li>
+            <li><a href="#/3d-world/hampi/virupaksha-temple">Virupaksha Temple (Hampi)</a></li>
+            <li><a href="#/3d-world/hampi/lotus-mahal">Lotus Mahal (Hampi)</a></li>
+            <li><a href="#/3d-world/belur/chennakeshava-temple">Chennakeshava Temple</a></li>
+            <li><a href="#/3d-world/pattadakal/pattadakal-virupaksha">Virupaksha Temple (Pattadakal)</a></li>
+            <li><a href="#/3d-world/mysuru/mysore-palace">Amba Vilas (Mysore Palace)</a></li>
+            <li><a href="#/3d-world/bidar/hazrat-khalil-ullah-chaukhandi">Hazrat Chaukhandi (Bidar)</a></li>
+            <li><a href="#/3d-world/srirangapatna/ranganathaswamy-temple">Ranganathaswamy (Srirangapatna)</a></li>
+            <li><a href="#/3d-world/hampi/lakshmi-narasimha">Monolithic Lakshmi Narasimha</a></li>
+            <li><a href="#/3d-world/sringeri/vidyashankara-temple">Vidyashankara Temple (Sringeri)</a></li>
+            <li><a href="#/3d-world/vijayapura/gol-gumbaz">Gol Gumbaz (Vijayapura)</a></li>
+            <li><a href="#/3d-world/shravanabelagola/gommateshwara-monolith">Gommateshwara Monolith</a></li>
+            <li><a href="#/3d-world/murudeshwar/murudeshwar-temple">Murudeshwar Temple (Coastal)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Planner &amp; Stories</h4>
+          <ul class="footer-links-list">
+            <li><a href="#/budget">Expedition Budget Planner</a></li>
+            <li><a href="#/roadmap">AI Heritage Travel Roadmap</a></li>
+            <li><a href="#/stories">Heritage Stories (Narration)</a></li>
+            <li><a href="#/settings">Settings &amp; Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <span>&copy; 2026 Anvaya Nādu (ಅನ್ವಯ ನಾಡು). Cultural Heritage Exploration Platform.</span>
+        <span>Karnataka Architectural Heritage Archive</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Script (ES Module) -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
